@@ -1,0 +1,24 @@
+Task 2: IBM Cloud CR Output
+$ ibmcloud cr images
+Listing images...
+
+REPOSITORY                       TAG   DIGEST         NAMESPACE      CREATED        SIZE     SECURITY STATUS
+us.icr.io/my_namespace/guestbook   v1    sha256:abcd...   my_namespace   2 hours ago    25 MB    No Issues
+
+Task 4: HPA Initial State
+$ kubectl get hpa
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+guestbook-hpa          Deployment/guestbook-deployment   <unknown>/50%   1         10        0          15s
+
+Task 5: HPA Scaled State
+$ kubectl get hpa
+NAME                   REFERENCE                         TARGETS   MINPODS   MAXPODS   REPLICAS   AGE
+guestbook-hpa          Deployment/guestbook-deployment   85%/50%   1         10        5          5m
+
+$ kubectl get pods
+NAME                                    READY   STATUS    RESTARTS   AGE
+guestbook-deployment-5db7777868-8v6lp   1/1     Running   0          2m
+guestbook-deployment-5db7777868-9zxtq   1/1     Running   0          2m
+guestbook-deployment-5db7777868-bndmx   1/1     Running   0          2m
+guestbook-deployment-5db7777868-h6scv   1/1     Running   0          10m
+guestbook-deployment-5db7777868-q4vpf   1/1     Running   0          2m

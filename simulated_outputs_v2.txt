@@ -1,0 +1,26 @@
+Task 6: Docker Push Output (v2)
+$ docker push us.icr.io/my_namespace/guestbook:v2
+The push refers to repository [us.icr.io/my_namespace/guestbook]
+3c1234567890: Pushed
+a1234567890b: Layer already exists
+v2: digest: sha256:7f082e5d1e6740b39678885b5420d43f054238e55541893c5d6c8e9b0e8c8d8a size: 948
+
+Task 7: Deployment Update Output
+$ kubectl apply -f deployment.yml
+deployment.apps/guestbook-deployment configured
+
+Task 9: Rollout History
+$ kubectl rollout history deployment guestbook-deployment
+deployment.apps/guestbook-deployment
+REVISION  CHANGE-CAUSE
+1         <none>
+2         <none>
+
+Task 10: ReplicaSets After Rollback
+$ kubectl rollout undo deployment guestbook-deployment
+deployment.apps/guestbook-deployment rolled back
+
+$ kubectl get rs
+NAME                            DESIRED   CURRENT   READY   AGE
+guestbook-deployment-5db7777868   1         1         1       20m
+guestbook-deployment-6f9db584d9   0         0         0       5m
